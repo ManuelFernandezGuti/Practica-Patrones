@@ -1,0 +1,2 @@
+# Practica-Patrones
+patrones practoca 
