@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkanoid — Práctica Patrones (Prueba)</title>
+  <meta name="description" content="Juego clásico Arkanoid jugable en navegador con múltiples niveles, físicas precisas y potenciadores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Arkanoid</h1>
+        <span id="level-indicator" class="level-tag">Nivel 1</span>
+      </div>
+
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat-item">
+          <span class="stat-label">Puntos</span>
+          <span id="score-value" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Récord</span>
+          <span id="highscore-value" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Vidas</span>
+          <span id="lives-value" class="stat-value">3</span>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <button id="sound-toggle-btn" class="btn" type="button" aria-label="Alternar sonido">
+          Sonido: ON
+        </button>
+        <button id="pause-btn" class="btn" type="button">
+          Pausa
+        </button>
+        <button id="restart-btn" class="btn" type="button">
+          Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <section class="stage-container" id="stage-container" aria-label="Área de juego Arkanoid">
+      <canvas id="arkanoid-canvas"></canvas>
+
+      <div id="game-overlay" class="overlay">
+        <div class="overlay-panel">
+          <h2 id="overlay-title" class="overlay-title">Listo para jugar</h2>
+          <p id="overlay-subtitle" class="overlay-subtitle">
+            Mueve la pala con el ratón, pantalla táctil o las flechas del teclado. Destruye todos los bloques para avanzar de nivel.
+          </p>
+          <div class="overlay-actions">
+            <button id="start-game-btn" class="btn btn-primary" type="button">
+              Jugar ahora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-hints">
+      <div>
+        Controles: <kbd>←</kbd> <kbd>→</kbd> o Ratón · Lanzar / Pausa: <kbd>Espacio</kbd>
+      </div>
+      <div class="legend" aria-label="Leyenda de cápsulas">
+        <span class="legend-item"><span class="dot dot-wide"></span> Pala ancha</span>
+        <span class="legend-item"><span class="dot dot-multi"></span> Multibola</span>
+        <span class="legend-item"><span class="dot dot-life"></span> Vida extra</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
